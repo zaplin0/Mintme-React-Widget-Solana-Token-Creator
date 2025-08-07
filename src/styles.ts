@@ -1,3 +1,5 @@
+import type { Theme } from "../types"
+
 export const themes = {
   light: {
     background: "#ffffff",
@@ -34,3 +36,17 @@ export const themes = {
 }
 
 export type ThemeColors = typeof themes.light
+
+export const getSystemTheme = (): "light" | "dark" => {
+  if (typeof window !== "undefined" && window.matchMedia) {
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
+  }
+  return "dark" // Default a dark si no se puede detectar
+}
+
+export const getInitialTheme = (defaultTheme: Theme): "light" | "dark" => {
+  if (defaultTheme === "system") {
+    return getSystemTheme()
+  }
+  return defaultTheme
+}
